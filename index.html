@@ -252,7 +252,7 @@
                 <p class="mt-3 text-xs text-slate-500">A new file replaces the current data.</p>
               </div>
               <p id="uploadError" role="alert" class="hidden mt-3 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></p>
-              <p class="mt-3 text-xs text-slate-500 text-center">Your file is read in this browser and is not uploaded to a server.
+              <p class="mt-3 text-xs text-slate-500 text-center"><span id="privacyNote">Your file is read in this browser and is not uploaded to a server.</span>
                 <button id="templateBtn" type="button" class="font-semibold text-royal-600 underline">Download blank CSV template</button></p>
             </div>
 
@@ -539,7 +539,7 @@
             Search and compare your own company data.
           </h1>
           <p class="mt-4 text-base text-slate-600 leading-relaxed">
-            FileSure lets you search, filter and compare company records from a CSV file you provide. The file is processed in your browser, and the data is cleared when you close or refresh the page.
+            <span id="aboutText">FileSure lets you search, filter and compare company records from a CSV file you provide. The file is processed in your browser, and the data is cleared when you close or refresh the page.</span>
           </p>
         </div>
 
@@ -776,6 +776,57 @@
       renderData();
     }
 
+    // Server mode is enabled only when the page is served by the FastAPI backend.
+    let apiMode = false;
+    const serverHits = new Map();
+
+    async function api(path, options) {
+      const res = await fetch(path, options);
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(typeof body.detail === 'string' ? body.detail : 'The server request failed.'), { status: res.status });
+      return body;
+    }
+
+    async function loadFromServer() {
+      const { rows } = await api('/api/data');
+      serverHits.clear();
+      if (rows.length) setData(buildRecords(rows).records);
+    }
+
+    async function uploadToServer(file) {
+      const send = () => {
+        const form = new FormData();
+        form.append('file', file);
+        return api('/api/upload', { method: 'POST', body: form, headers: { 'X-Upload-Key': sessionStorage.getItem('uploadKey') || '' } });
+      };
+      try { return await send(); }
+      catch (e) {
+        if (e.status !== 401) throw e;
+        sessionStorage.setItem('uploadKey', prompt('Enter the upload key') || '');
+        return send();
+      }
+    }
+
+    async function searchServer(q) {
+      if (!apiMode || !q || serverHits.has(q)) return;
+      try {
+        const { results } = await api('/api/search?q=' + encodeURIComponent(q));
+        serverHits.set(q, new Map(results.map(r => ['c' + r.id, r.type])));
+      } catch {
+        serverHits.set(q, null);
+        showToast('Server search failed. Searching in this browser instead.');
+      }
+    }
+
+    async function connectServer() {
+      if (!location.protocol.startsWith('http')) return;
+      try { if ((await api('/api/health')).app !== 'filesure') return; } catch { return; }
+      apiMode = true;
+      document.getElementById('privacyNote').textContent = 'Your file is uploaded to the FileSure server and replaces the shared data.';
+      document.getElementById('aboutText').textContent = 'FileSure lets you search, filter and compare company records from an uploaded CSV file. The data is stored on the FileSure server.';
+      try { await loadFromServer(); showRoute(); } catch (e) { showToast(e.message); }
+    }
+
     async function loadFile(file) {
       if (!file) return;
       const error = document.getElementById('uploadError');
@@ -783,6 +834,12 @@
       try {
         if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error('Please choose a .csv file. In Excel, use Save As and pick CSV UTF-8.');
         if (file.size > MAX_BYTES) throw new Error('The file is larger than 20 MB. Split it into smaller files.');
+        if (apiMode) {
+          const { loaded, skipped } = await uploadToServer(file);
+          await loadFromServer();
+          showToast(`Saved ${loaded} companies${skipped ? `, skipped ${skipped} rows without a name` : ''}`);
+          return;
+        }
         const buffer = await file.arrayBuffer();
         let text;
         try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer); }
@@ -836,6 +893,8 @@
 
     function matchQuery(c, raw) {
       if (!raw.trim()) return { matched: true, type: 'all' };
+      const hits = serverHits.get(raw.trim());
+      if (hits) return { matched: hits.has(c.id), type: hits.get(c.id) };
       const words = normalise(raw).split(' ').map(w => ALIASES[w] || w);
       const q = words.join(' ');
       if (!q) return { matched: false };
@@ -947,9 +1006,11 @@
     let typingTimer;
     homeSearchInput.addEventListener('input', () => {
       clearTimeout(typingTimer);
-      typingTimer = setTimeout(() => {
+      typingTimer = setTimeout(async () => {
         const q = homeSearchInput.value.trim();
         if (!q) return homeSuggestions.classList.add('hidden');
+        await searchServer(q);
+        if (q !== homeSearchInput.value.trim()) return;
         const matches = [];
         for (const c of COMPANIES) { if (matchQuery(c, q).matched) matches.push(c); if (matches.length === 5) break; }
         homeSuggestionsList.innerHTML = matches.map(c => `
@@ -1018,6 +1079,8 @@
 
     function renderExplore() {
       document.getElementById('clearExploreSearch').classList.toggle('hidden', !exploreSearchInput.value.trim());
+      const query = exploreSearchInput.value.trim();
+      if (apiMode && query && !serverHits.has(query)) return void searchServer(query).then(renderExplore);
       const items = getFilteredCompanies();
       lastFiltered = items.map(x => x.c);
       const shown = Math.min(visibleCount, items.length);
@@ -1203,6 +1266,7 @@
 
     // Boot
     showRoute();
+    connectServer();
   </script>
 </body>
 </html>
