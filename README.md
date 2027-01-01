@@ -2,6 +2,10 @@
 
 A company search and comparison tool for uploaded CSV records.
 
+## Live demo
+
+[Open FileSure Company Search](https://srushtikadam12.github.io/company-search/)
+
 ## Features
 
 - CSV upload, with an empty state until a file is loaded
