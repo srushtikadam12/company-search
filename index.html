@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileSure – Corporate Intelligence &amp; Company Search Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (Body), JetBrains Mono (CIN/DIN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#0B1324',
+              900: '#101C35',
+              800: '#18294A',
+            },
+            royal: {
+              50: '#EFF4FF',
+              100: '#DCE6FE',
+              200: '#BFD2FD',
+              600: '#326BEA',
+              700: '#2555C7',
+            },
+            surface: '#F6F8FC',
+            charcoal: '#202A3A',
+          },
+          boxShadow: {
+            'card': '0 1px 2px rgba(16, 28, 53, 0.04), 0 4px 16px -4px rgba(16, 28, 53, 0.05)',
+            'elevated': '0 14px 36px -10px rgba(16, 28, 53, 0.12), 0 2px 8px -2px rgba(16, 28, 53, 0.05)',
+            'dropdown': '0 16px 40px -8px rgba(16, 28, 53, 0.16), 0 0 0 1px rgba(16, 28, 53, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F6F8FC;
+      color: #202A3A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Subtle enterprise dot grid for Home hero */
+    .hero-grid-bg {
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Navigation active underline indicator */
+    .nav-tab {
+      position: relative;
+      transition: color 150ms ease;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #326BEA;
+      transform: scaleX(0);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 2px 2px 0 0;
+    }
+    .nav-tab[data-active="true"] {
+      color: #101C35;
+      font-weight: 600;
+    }
+    .nav-tab[data-active="true"]::after {
+      transform: scaleX(1);
+    }
+
+    /* Profile inner tab indicator */
+    .profile-tab[data-active="true"] {
+      color: #326BEA;
+      border-bottom-color: #326BEA;
+      font-weight: 600;
+    }
+
+    /* View fade transition */
+    .view-section {
+      animation: viewFade 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-royal-100 selection:text-royal-700">
+
+  <!-- =========================================================
+       GLOBAL STICKY NAVIGATION BAR (max-w-[1440px])
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-[68px]">
+        <!-- Left: Logo & Wordmark -->
+        <button type="button" data-nav="home" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center group-hover:bg-royal-600 transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 4.5C5 3.67157 5.67157 3 6.5 3H14.5L19 7.5V19.5C19 20.3284 18.3284 21 17.5 21H6.5C5.67157 21 5 20.3284 5 19.5V4.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 12.5L11.2 14.7L15.5 10.2" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-bold text-[19px] tracking-tight text-navy-900">FileSure</span>
+            <span class="hidden sm:inline-block text-[10px] font-semibold tracking-wide text-royal-600 bg-royal-50 border border-royal-100 px-1.5 py-0.5 rounded">filesure.in</span>
+          </div>
+        </button>
+
+        <!-- Center: Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-7 h-full" aria-label="Primary navigation">
+          <button type="button" data-nav="home" data-active="true" class="nav-tab h-full px-1 text-sm font-medium text-slate-600 hover:text-navy-900">Home</button>
+          <button type="button" data-nav="explore" data-active="false" class="nav-tab h-full px-1 text-sm font-medium text-slate-600 hover:text-navy-900">Explore Companies</button>
+          <button type="button" data-nav="compare" data-active="false" class="nav-tab h-full px-1 text-sm font-medium text-slate-600 hover:text-navy-900 inline-flex items-center gap-1.5">
+            Compare
+            <span id="navCompareBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-royal-50 text-royal-600 text-[11px] font-semibold tabular-nums">0</span>
+          </button>
+          <button type="button" data-nav="about" data-active="false" class="nav-tab h-full px-1 text-sm font-medium text-slate-600 hover:text-navy-900">About</button>
+        </nav>
+
+        <!-- Right: Auth Actions + Mobile Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button id="openSignInBtn" type="button" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium text-charcoal hover:text-navy-900 hover:bg-surface transition-colors">
+            Sign In
+          </button>
+          <button type="button" data-upload class="whitespace-nowrap inline-flex items-center gap-1.5 bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors">
+            Upload CSV
+          </button>
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-surface" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div id="mobileMenu" class="hidden md:hidden py-3 border-t border-slate-100 space-y-1">
+        <button type="button" data-nav="home" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-900 hover:bg-surface">Home</button>
+        <button type="button" data-nav="explore" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-900 hover:bg-surface">Explore Companies</button>
+        <button type="button" data-nav="compare" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-900 hover:bg-surface">Compare</button>
+        <button type="button" data-nav="about" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-900 hover:bg-surface">About</button>
+        <button id="mobileSignInBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-royal-600 hover:bg-royal-50">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =========================================================
+         VIEW 1: HOME (Main Landing Page)
+         ========================================================= -->
+    <div id="view-home" class="view-section">
+
+      <!-- 1. Hero Section -->
+      <section class="hero-grid-bg border-b border-slate-200">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Column -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-slate-200 text-xs font-medium text-slate-600 mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Corporate Intelligence &amp; Company Search
+              </div>
+
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.03em] text-navy-900 max-w-2xl">
+                Every Company. Every Detail. One Search Away.
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                Discover, verify and explore Indian corporate records through a powerful company search experience.
+              </p>
+
+              <!-- Premium Search Interface -->
+              <div class="mt-8 max-w-2xl relative">
+                <form id="homeSearchForm" class="bg-white rounded-xl border border-slate-300 shadow-elevated p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 focus-within:border-royal-600 focus-within:ring-4 focus-within:ring-royal-600/10 transition-all">
+                  <div class="relative flex-1 flex items-center">
+                    <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input
+                      id="homeSearchInput"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Enter company name, former name or CIN..." aria-label="Search companies"
+                      class="w-full px-3 py-3 text-sm sm:text-base text-navy-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+                    />
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="submit" class="flex-1 sm:flex-initial bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors">
+                      Search
+                    </button>
+                    <button id="homeAdvFiltersBtn" type="button" aria-label="Advanced Filters" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-slate-200/70 text-charcoal border border-slate-200 text-sm font-medium px-3.5 py-3 rounded-lg transition-colors">
+                      <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                      <span class="hidden sm:inline">Advanced Filters</span>
+                    </button>
+                  </div>
+                </form>
+
+                <p id="searchRequired" role="alert" class="hidden mt-2 text-sm font-medium text-red-600">Please enter a company name, former name or CIN. This field is required.</p>
+
+                <!-- Live Search Suggestions Dropdown -->
+                <div id="homeSuggestions" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-xl border border-slate-200 shadow-dropdown overflow-hidden z-30">
+                  <div id="homeSuggestionsList" class="divide-y divide-slate-100 max-h-72 overflow-y-auto custom-scroll"></div>
+                </div>
+              </div>
+
+              <!-- Exact Helper Text -->
+              <p class="mt-3 text-xs sm:text-sm text-slate-500">
+                Search by company name, previous name or CIN.
+              </p>
+
+            </div>
+
+            <div class="lg:col-span-5">
+              <div data-when="empty" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 py-14 px-6 text-center">
+  <p class="font-display font-semibold text-lg text-navy-900 max-w-sm mx-auto mb-6">No company data available. Upload your CSV file to get started.</p>
+  <button type="button" data-upload class="inline-flex items-center justify-center gap-2 bg-royal-600 hover:bg-royal-700 text-white font-semibold rounded-xl px-6 py-3.5 text-base shadow-elevated">⬆ Upload CSV</button>
+</div>
+              <div data-when="loaded" class="hidden bg-white rounded-2xl border border-slate-200 shadow-elevated p-8 text-center">
+                <p data-count class="font-display font-bold text-2xl text-navy-900 mb-6"></p>
+                <button type="button" data-upload class="inline-flex items-center justify-center gap-2 bg-royal-600 hover:bg-royal-700 text-white font-semibold rounded-xl px-6 py-3.5 text-base shadow-elevated">⬆ Upload CSV</button>
+                <p class="mt-3 text-xs text-slate-500">A new file replaces the current data.</p>
+              </div>
+              <p id="uploadError" role="alert" class="hidden mt-3 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></p>
+              <p class="mt-3 text-xs text-slate-500 text-center">Your file is read in this browser and is not uploaded to a server.
+                <button id="templateBtn" type="button" class="font-semibold text-royal-600 underline">Download blank CSV template</button></p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. How It Works -->
+      <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+        <div class="mb-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">Workflow</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-navy-900">How FileSure Works</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-7 shadow-card">
+            <span class="font-mono text-xs font-semibold text-royal-600 bg-royal-50 px-2.5 py-1 rounded-md">01</span>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-900">Search for a company</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Upload your CSV, then find entities by current name, CIN, or former registered name with built-in spelling tolerance.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-7 shadow-card">
+            <span class="font-mono text-xs font-semibold text-royal-600 bg-royal-50 px-2.5 py-1 rounded-md">02</span>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-900">Discover matching records</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Narrow down corporate results cleanly using state, company status, and incorporation year filters.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-7 shadow-card">
+            <span class="font-mono text-xs font-semibold text-royal-600 bg-royal-50 px-2.5 py-1 rounded-md">03</span>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-900">Explore &amp; compare intelligence</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Inspect the details in your file, or evaluate two companies side-by-side with highlighted differences.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Company Discovery Preview (3 Featured Cards) -->
+      <section data-when="loaded" class="hidden max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">Company Discovery</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-navy-900">Companies From Your File</h2>
+          </div>
+          <button type="button" data-nav="explore" class="inline-flex items-center gap-1.5 text-sm font-semibold text-royal-600 hover:text-royal-700">
+            Browse all companies
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div id="homeFeaturedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 5. Search Features -->
+      <section class="bg-white border-y border-slate-200 py-14">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="mb-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">Platform Capabilities</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-navy-900">Search Features Built for Precision</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-6 rounded-xl bg-surface border border-slate-200">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-royal-600 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy-900">Fuzzy Name Matching</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">Automatically surfaces intended corporate entities even with spelling mistakes or partial queries.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface border border-slate-200">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-royal-600 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy-900">Former Name Tracking</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">Find rebranded companies by the previous names listed in your file.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface border border-slate-200">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-royal-600 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2"/><path d="M7 14h10"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy-900">CIN Verification</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">Search by Corporate Identification Number and copy it in one click.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface border border-slate-200">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-royal-600 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy-900">Side-by-Side Comparison</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">Compare master data, status and capital across two entities with visual diff highlights.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: EXPLORE COMPANIES (Directory + Filter Sidebar)
+         ========================================================= -->
+    <div id="view-explore" class="view-section hidden">
+<div class="max-w-3xl mx-auto px-4 py-16" data-when="empty"><div class="bg-white rounded-2xl border-2 border-dashed border-slate-300 py-14 px-6 text-center">
+  <p class="font-display font-semibold text-lg text-navy-900 max-w-sm mx-auto mb-6">No company data available. Upload your CSV file to get started.</p>
+  <button type="button" data-upload class="inline-flex items-center justify-center gap-2 bg-royal-600 hover:bg-royal-700 text-white font-semibold rounded-xl px-6 py-3.5 text-base shadow-elevated">⬆ Upload CSV</button>
+</div></div>
+<div data-when="loaded" class="hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+        <!-- Directory Header Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-navy-900">Explore Companies</h1>
+            <p class="mt-1 text-sm text-slate-600">Search and filter structured Indian corporate records by name, previous name, or CIN.</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <select id="exploreSort" class="min-w-0 flex-1 sm:flex-none px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-charcoal focus:outline-none focus:border-royal-600">
+              <option value="name-asc">Sort: Name (A–Z)</option>
+              <option value="date-desc">Sort: Newest Incorporated</option>
+              <option value="date-asc">Sort: Oldest Incorporated</option>
+            </select>
+            <button id="exportCsvBtn" type="button" class="whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white hover:bg-surface border border-slate-200 text-sm font-medium text-navy-900 transition-colors">
+              <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Directory Search Input -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-card p-2 mb-6 flex items-center gap-2 focus-within:border-royal-600 focus-within:ring-4 focus-within:ring-royal-600/10 transition-all">
+          <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="exploreSearchInput" type="text" aria-label="Search companies" placeholder="Search by company name, previous name or CIN..." class="w-full px-2 py-2.5 text-sm sm:text-base text-navy-900 placeholder:text-slate-400 focus:outline-none" />
+          <button id="clearExploreSearch" type="button" class="hidden px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-navy-900">Clear</button>
+        </div>
+
+        <!-- Two-Column Directory Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Filter Sidebar -->
+          <button id="toggleFiltersBtn" type="button" aria-expanded="false" aria-controls="filterPanel" class="lg:hidden w-full px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-navy-900">Show filters</button>
+          <aside id="filterPanel" class="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-card p-5 lg:sticky lg:top-24">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <h2 class="font-display font-bold text-sm text-navy-900">Filters</h2>
+              <button id="clearAllFiltersBtn" type="button" class="text-xs font-semibold text-royal-600 hover:text-royal-700">Clear Filters</button>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="py-4 border-b border-slate-100">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Company Status</p>
+              <div class="space-y-2 text-sm max-h-48 overflow-y-auto" id="statusList"></div>
+            </div>
+
+            <!-- State Checkboxes -->
+            <div class="py-4 border-b border-slate-100">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">State</p>
+              <div class="space-y-2 text-sm max-h-56 overflow-y-auto" id="stateCheckboxList"></div>
+            </div>
+
+            <!-- Incorporation Year Range -->
+            <div class="pt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Incorporation Year</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="yearFrom" class="block text-[11px] text-slate-500 mb-1">From</label>
+                  <input id="yearFrom" type="number" min="1950" max="2027" placeholder="YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-royal-600 tabular-nums" />
+                </div>
+                <div>
+                  <label for="yearTo" class="block text-[11px] text-slate-500 mb-1">To</label>
+                  <input id="yearTo" type="number" min="1950" max="2027" placeholder="YYYY" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-royal-600 tabular-nums" />
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Results Area -->
+          <div class="lg:col-span-9">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <p id="exploreResultCount" class="text-sm text-slate-600"></p>
+              <div id="activeFilterChips" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+
+            <!-- Company Result Cards -->
+            <div id="exploreCardsList" class="space-y-4"></div>
+
+            <button id="showMoreBtn" type="button" class="hidden mt-4 w-full py-3 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-navy-900">Show more</button>
+
+            <!-- Search Empty State (Exact Required Message) -->
+            <div id="exploreEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 shadow-card py-16 px-6 text-center">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-surface border border-slate-200 flex items-center justify-center text-slate-400 mb-4">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <p class="font-display font-semibold text-lg text-navy-900 max-w-md mx-auto">
+                No matching companies found. Try another spelling or search using CIN.
+              </p>
+              <p id="cinNote" class="mt-3 text-sm text-slate-500"></p>
+              <button id="emptyResetBtn" type="button" class="mt-5 inline-flex items-center px-5 py-2.5 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold transition-colors">
+                Reset Search &amp; Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: COMPANY PROFILE INTERFACE
+         ========================================================= -->
+    <div id="view-profile" class="view-section hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+        <!-- Breadcrumb & Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <button type="button" data-nav="explore" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            Back to Directory
+          </button>
+          <button id="profileCompareBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white hover:border-royal-300 text-sm font-semibold text-navy-900 transition-colors"></button>
+        </div>
+
+        <!-- Company Header Card -->
+        <div id="profileHeaderCard" class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 sm:p-8 mb-6"></div>
+
+        <!-- Tabs Navigation -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+          <div class="border-b border-slate-200 px-4 sm:px-6 overflow-x-auto custom-scroll">
+            <nav class="flex items-center gap-6 min-w-max" aria-label="Profile sections">
+              <button type="button" data-ptab="overview" data-active="true" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Overview</button>
+              <button type="button" data-ptab="registration" data-active="false" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Registration Details</button>
+              <button type="button" data-ptab="previous" data-active="false" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Previous Names</button>
+              <button type="button" data-ptab="directors" data-active="false" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Directors</button>
+              <button type="button" data-ptab="financials" data-active="false" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Financial Information</button>
+              <button type="button" data-ptab="filings" data-active="false" class="profile-tab py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-navy-900 transition-colors">Filings &amp; Documents</button>
+            </nav>
+          </div>
+          <div id="profileTabContent" class="p-6 sm:p-8"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 4: COMPARISON DASHBOARD
+         ========================================================= -->
+    <div id="view-compare" class="view-section hidden">
+<div class="max-w-3xl mx-auto px-4 py-16" data-when="empty"><div class="bg-white rounded-2xl border-2 border-dashed border-slate-300 py-14 px-6 text-center">
+  <p class="font-display font-semibold text-lg text-navy-900 max-w-sm mx-auto mb-6">No company data available. Upload your CSV file to get started.</p>
+  <button type="button" data-upload class="inline-flex items-center justify-center gap-2 bg-royal-600 hover:bg-royal-700 text-white font-semibold rounded-xl px-6 py-3.5 text-base shadow-elevated">⬆ Upload CSV</button>
+</div></div>
+<div data-when="loaded" class="hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-navy-900">Company Comparison</h1>
+            <p class="mt-1 text-sm text-slate-600">Select any two companies from your file to compare master data side-by-side.</p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 shadow-card cursor-pointer select-none text-sm font-medium text-navy-900">
+            <input id="diffOnlyToggle" type="checkbox" class="rounded border-slate-300 text-royal-600 focus:ring-royal-600" />
+            Highlight Differences Only
+          </label>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-sm text-left min-w-[780px]">
+              <thead>
+                <tr class="bg-surface border-b border-slate-200">
+                  <th class="py-5 px-6 w-1/4 text-xs font-semibold uppercase tracking-wider text-slate-500 align-bottom">Field</th>
+                  <th class="py-5 px-6 w-[37.5%]">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-royal-600 mb-1.5">Company A</p>
+                    <select id="compareSelectA" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-navy-900 focus:outline-none focus:border-royal-600"></select>
+                  </th>
+                  <th class="py-5 px-6 w-[37.5%]">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-royal-600 mb-1.5">Company B</p>
+                    <select id="compareSelectB" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-navy-900 focus:outline-none focus:border-royal-600"></select>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <!-- =========================================================
+         VIEW 5: ABOUT
+         ========================================================= -->
+    <div id="view-about" class="view-section hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">About FileSure</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-navy-900">
+            Search and compare your own company data.
+          </h1>
+          <p class="mt-4 text-base text-slate-600 leading-relaxed">
+            FileSure lets you search, filter and compare company records from a CSV file you provide. The file is processed in your browser, and the data is cleared when you close or refresh the page.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="view-legal" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+        <h1 class="font-display font-bold text-2xl text-navy-900">Privacy Policy &amp; Terms of Service</h1>
+        <p class="mt-3 text-slate-600">These documents have not been published yet. </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       PROFESSIONAL ENTERPRISE FOOTER
+       ========================================================= -->
+  <footer class="bg-navy-900 text-slate-300 mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4.5C5 3.67157 5.67157 3 6.5 3H14.5L19 7.5V19.5C19 20.3284 18.3284 21 17.5 21H6.5C5.67157 21 5 20.3284 5 19.5V4.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 12.5L11.2 14.7L15.5 10.2" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-lg text-white">FileSure</span>
+            <span class="text-xs text-blue-300 font-medium">filesure.in</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-400 max-w-sm leading-relaxed">
+            Corporate intelligence and company search platform for Indian companies.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Product</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button type="button" data-nav="home" class="hover:text-white transition-colors">Home</button></li>
+            <li><button type="button" data-nav="explore" class="hover:text-white transition-colors">Explore Companies</button></li>
+            <li><button type="button" data-nav="compare" class="hover:text-white transition-colors">Compare</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Intelligence</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button type="button" data-nav="explore" class="hover:text-white transition-colors">CIN Lookup</button></li>
+            <li><button type="button" data-nav="explore" class="hover:text-white transition-colors">Former Names</button></li>
+            <li><button type="button" data-nav="explore" class="hover:text-white transition-colors">Directors &amp; Filings</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Legal</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button type="button" data-nav="about" class="hover:text-white transition-colors">About FileSure</button></li>
+            <li><button type="button" data-nav="legal" class="hover:text-white transition-colors">Privacy Policy</button></li>
+            <li><button type="button" data-nav="legal" class="hover:text-white transition-colors">Terms of Service</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2027 FileSure. All rights reserved.</p>
+        <p>Data shown comes from your uploaded file and is not verified by FileSure.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SIGN IN MODAL
+       ========================================================= -->
+  <div id="signInModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div id="signInBackdrop" class="fixed inset-0 bg-navy-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-elevated p-6 sm:p-7">
+      <div class="flex items-start justify-between mb-5">
+        <div>
+          <h3 class="font-display font-bold text-xl text-navy-900">Sign in to FileSure</h3>
+          <p class="text-sm text-slate-500 mt-1">Demo only: nothing is checked or stored.</p>
+        </div>
+        <button id="closeSignInBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-surface">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="signInForm" class="space-y-4">
+        <div>
+          <label for="signInEmail" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Work Email</label>
+          <input id="signInEmail" type="email" required placeholder="Work email" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/15" />
+        </div>
+        <div>
+          <label for="signInPass" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Password</label>
+          <input id="signInPass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-600/15" />
+        </div>
+        <button type="submit" class="w-full bg-royal-600 hover:bg-royal-700 text-white font-semibold text-sm py-2.5 rounded-lg transition-colors">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <input id="csvInput" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-navy-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-elevated flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText">Copied</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION STATE & INTERACTIVE LOGIC
+       ========================================================= -->
+  <script>
+    // Data comes only from the uploaded CSV and stays in this browser tab
+    let COMPANIES = [], BY_ID = new Map(), cinColumn = '';
+    const EMPTY_MESSAGE = 'No company data available. Upload your CSV file to get started.';
+    const PAGE_SIZE = 50, MAX_BYTES = 20 * 1024 * 1024;
+
+    // Accepted header spellings (compared without case, spaces or punctuation)
+    const FIELDS = {
+      name: ['companyname', 'name'], cin: ['cin', 'companynumber', 'cinnumber', 'cinno', 'companycin', 'corporateidentificationnumber', 'corporateidentificationno', 'corporateidentitynumber', 'corporateidentityno', 'cinllpin', 'llpin'],
+      status: ['status', 'companystatus'], state: ['state', 'companystate', 'companystatecode', 'registeredstate'],
+      incDate: ['incorporated', 'incorporationdate', 'dateofincorporation', 'companyregistrationdatedate', 'dateofregistration'],
+      previousNames: ['oldname', 'oldnames', 'previousnames', 'previousname', 'formernames'],
+      category: ['category', 'companycategory'], class: ['class', 'companyclass'], roc: ['roc', 'companyroccode', 'rocname'],
+      regNumber: ['registrationnumber'], authCapital: ['authorizedcapital', 'authorisedcapital', 'authorizedcap'],
+      paidUpCapital: ['paidupcapital', 'paidupcapitalinr'], address: ['address', 'registeredofficeaddress', 'registeredaddress'],
+      email: ['email', 'emailaddr', 'emailid'], website: ['website'], directors: ['directors'], filings: ['filings'],
+      fy: ['financialyear', 'fiscalyear'], revenue: ['revenue'], netProfit: ['netprofit'], netWorth: ['networth']
+    };
+    const LABELS = ['Company Name','CIN','Status','State','Incorporation Date','Previous Names','Category','Class','RoC',
+      'Registration Number','Authorized Capital','Paid-up Capital','Address','Email','Website','Directors','Filings',
+      'Financial Year','Revenue','Net Profit','Net Worth'];
+
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+    const show = v => v ? esc(v) : '<span class="text-slate-400">Not provided</span>';
+    const key = h => h.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const normalise = s => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    const ALIASES = { pvt: 'private', ltd: 'limited' };
+    const byId = id => BY_ID.get(id);
+
+    function parseCSV(text) {
+      text = text.replace(/^\uFEFF/, '');
+      const head = text.split(/\r?\n/, 1)[0];
+      const delim = [',', ';', '\t'].sort((a, b) => head.split(b).length - head.split(a).length)[0];
+      const rows = []; let row = [], cell = '', quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (quoted) {
+          if (ch !== '"') cell += ch;
+          else if (text[i + 1] === '"') { cell += '"'; i++; }
+          else quoted = false;
+        } else if (ch === '"' && cell === '') quoted = true;
+        else if (ch === delim) { row.push(cell); cell = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+          row.push(cell); rows.push(row); row = []; cell = '';
+        } else cell += ch;
+      }
+      if (quoted) throw new Error('The file has an unclosed quotation mark.');
+      if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+      return rows.filter(r => r.some(v => v.trim()));
+    }
+
+    // Accepts YYYY-MM-DD, DD-MM-YYYY, DD/MM/YYYY and DD-Mon-YYYY (day first, as used in India)
+    function parseDate(s) {
+      const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+      let m, y, mo, d;
+      if ((m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))) [, y, mo, d] = m.map(Number);
+      else if ((m = s.match(/^(\d{1,2})[-\/. ](\d{1,2}|[A-Za-z]{3,9})[-\/. ](\d{4})$/))) {
+        d = +m[1]; y = +m[3]; mo = +m[2] || months.indexOf(m[2].slice(0, 3).toLowerCase()) + 1;
+      }
+      const t = new Date(Date.UTC(y, mo - 1, d));
+      if (!y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return null;
+      return { iso: t.toISOString().slice(0, 10), display: t.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }) };
+    }
+
+    const money = v => /^\d+(\.\d+)?$/.test(v) ? '₹' + Number(v).toLocaleString('en-IN') : v;
+    const list = v => v.split(';').map(x => x.trim()).filter(Boolean);
+
+    function buildRecords(rows) {
+      if (rows.length < 2) throw new Error('The file has no data rows.');
+      const headers = rows[0].map(h => h.trim());
+      const col = {};
+      for (const [field, names] of Object.entries(FIELDS)) col[field] = headers.findIndex(h => names.includes(key(h)));
+      if (col.name < 0) throw new Error('No "Company Name" column was found in the first row.');
+      // Identify the CIN column by its values, so the header name does not matter
+      const isCIN = v => /^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test((v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+      const cinHits = headers.map((_, i) => rows.slice(1).filter(r => isCIN(r[i])).length);
+      const best = cinHits.indexOf(Math.max(...cinHits));
+      if (cinHits[best] > 0 && !(cinHits[col.cin] >= cinHits[best])) col.cin = best;
+      cinColumn = col.cin < 0 ? '' : headers[col.cin];
+      const known = new Set(Object.values(col));
+      const records = []; let skipped = 0;
+      for (const r of rows.slice(1)) {
+        const get = f => col[f] < 0 ? '' : (r[col[f]] || '').trim();
+        if (!get('name')) { skipped++; continue; }
+        const c = { id: 'c' + records.length };
+        for (const f of Object.keys(FIELDS)) c[f] = get(f);
+        const date = parseDate(c.incDate);
+        c.incDisplay = date ? date.display : c.incDate;
+        c.incDate = date ? date.iso : '';
+        c.authCapital = money(c.authCapital); c.paidUpCapital = money(c.paidUpCapital);
+        c.previousNames = list(c.previousNames);
+        c.directors = list(c.directors).map(x => x.split('|').map(p => p.trim()));
+        c.filings = list(c.filings).map(x => x.split('|').map(p => p.trim()));
+        c.extra = headers.map((h, i) => [h, (r[i] || '').trim(), i]).filter(([h, v, i]) => h && v && !known.has(i));
+        c.nName = normalise(c.name);
+        c.nPrevious = c.previousNames.map(normalise);
+        c.nCin = c.cin.toLowerCase().replace(/[^a-z0-9]/g, '');
+        records.push(c);
+      }
+      if (!records.length) throw new Error('No rows have a company name.');
+      return { records, skipped, noCin: col.cin < 0 };
+    }
+
+    function setData(records) {
+      COMPANIES = records;
+      BY_ID = new Map(records.map(c => [c.id, c]));
+      compareIds = []; selectedProfileId = null; visibleCount = PAGE_SIZE;
+      document.getElementById('exploreSearchInput').value = '';
+      document.getElementById('homeSearchInput').value = '';
+      const unique = f => [...new Set(records.map(c => c[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      const option = (type, cls, value, label) => `<label class="flex items-center gap-2.5 cursor-pointer"><input type="${type}" ${cls} value="${esc(value)}" /><span>${esc(label)}</span></label>`;
+      document.getElementById('statusList').innerHTML = option('radio', 'name="statusFilter" checked', '', 'All Statuses') +
+        unique('status').map(s => option('radio', 'name="statusFilter"', s, s)).join('');
+      document.getElementById('stateCheckboxList').innerHTML = unique('state').map(s => option('checkbox', 'class="state-cb"', s, s)).join('') ||
+        '<p class="text-xs text-slate-400">No state data in file</p>';
+      document.getElementById('yearFrom').value = document.getElementById('yearTo').value = '';
+      populateCompareSelects();
+      updateCompareBadge();
+      renderData();
+    }
+
+    async function loadFile(file) {
+      if (!file) return;
+      const error = document.getElementById('uploadError');
+      error.classList.add('hidden');
+      try {
+        if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error('Please choose a .csv file. In Excel, use Save As and pick CSV UTF-8.');
+        if (file.size > MAX_BYTES) throw new Error('The file is larger than 20 MB. Split it into smaller files.');
+        const buffer = await file.arrayBuffer();
+        let text;
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer); }
+        catch { text = new TextDecoder('windows-1252').decode(buffer); }
+        const { records, skipped, noCin } = buildRecords(parseCSV(text));
+        setData(records);
+        showToast(`Loaded ${records.length} companies${skipped ? `, skipped ${skipped} rows without a name` : ''}${noCin ? '. No CIN column found, so CIN search is unavailable' : ''}`);
+      } catch (e) {
+        error.textContent = `${e.message} Nothing was changed.`;
+        error.classList.remove('hidden');
+        navigate('home');
+      }
+    }
+
+    const fileInput = document.getElementById('csvInput');
+    fileInput.addEventListener('change', () => { loadFile(fileInput.files[0]); fileInput.value = ''; });
+    window.addEventListener('dragover', e => e.preventDefault());
+    window.addEventListener('drop', e => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+
+    function download(name, text) {
+      const url = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    // Quote every cell and neutralise spreadsheet formulas
+    const cell = v => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+
+    let selectedProfileId = null, activeProfileTab = 'overview', compareIds = [], currentView = 'home';
+    let visibleCount = PAGE_SIZE, toastTimer, lastFiltered = [];
+
+    function editDistance(a, b) {
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+        dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) dp[i][j] = Math.min(dp[i][j], dp[i-2][j-2] + 1);
+      }
+      return dp[a.length][b.length];
+    }
+
+    function wordsMatch(words, name) {
+      const parts = name.split(' ');
+      return words.every(q => parts.some(w => {
+        if (w.includes(q)) return true;
+        const limit = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+        return limit > 0 && Math.abs(w.length - q.length) <= limit && editDistance(q, w) <= limit;
+      }));
+    }
+
+    function matchQuery(c, raw) {
+      if (!raw.trim()) return { matched: true, type: 'all' };
+      const words = normalise(raw).split(' ').map(w => ALIASES[w] || w);
+      const q = words.join(' ');
+      if (!q) return { matched: false };
+      if (c.nCin.includes(q.replace(/ /g, ''))) return { matched: true, type: 'cin' };
+      if (c.nName.includes(q) || normalise(c.state) === q) return { matched: true, type: 'exact' };
+      if (c.nPrevious.some(n => n.includes(q))) return { matched: true, type: 'former' };
+      if (wordsMatch(words, c.nName)) return { matched: true, type: 'fuzzy' };
+      if (c.nPrevious.some(n => wordsMatch(words, n))) return { matched: true, type: 'former' };
+      return { matched: false };
+    }
+
+    function statusBadge(status) {
+      if (!status) return show('');
+      const s = status.toLowerCase();
+      const tone = s === 'active' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        : /strike|struck|dissolv|liquidat/.test(s) ? 'bg-red-50 text-red-700 border-red-200'
+        : /process/.test(s) ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${tone}">${esc(status)}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 3200);
+    }
+
+    async function copyToClipboard(text) {
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+      showToast(ok ? `Copied CIN: ${text}` : 'Unable to copy. Please select and copy the CIN.');
+    }
+
+    function updateCompareBadge() { document.getElementById('navCompareBadge').textContent = compareIds.length; }
+
+    function toggleCompare(id) {
+      if (compareIds.includes(id)) { compareIds = compareIds.filter(x => x !== id); showToast('Removed from comparison'); }
+      else {
+        const dropped = compareIds.length >= 2 ? byId(compareIds.shift()) : null;
+        compareIds.push(id);
+        showToast(dropped ? `Added. Replaced ${dropped.name}` : 'Added to comparison');
+      }
+      updateCompareBadge();
+      renderData();
+    }
+
+    const VIEWS = ['home', 'explore', 'profile', 'compare', 'about', 'legal'];
+    function navigate(view, opts = {}) {
+      const hash = view === 'profile' ? `#profile/${opts.profileId}` : `#${view}`;
+      if (location.hash === hash) showRoute(); else location.hash = hash;
+    }
+    function showRoute() {
+      const [name, id] = location.hash.slice(1).split('/');
+      let view = VIEWS.includes(name) ? name : 'home';
+      if (view === 'profile') {
+        if (!byId(id)) view = 'explore';
+        else if (id !== selectedProfileId || currentView !== 'profile') { selectedProfileId = id; activeProfileTab = 'overview'; }
+      }
+      currentView = view;
+      VIEWS.forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view));
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.dataset.active = String(tab.dataset.nav === view || (view === 'profile' && tab.dataset.nav === 'explore'));
+      });
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('homeSuggestions').classList.add('hidden');
+      renderData();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', showRoute);
+
+    // Show empty or loaded states, then render the open view
+    function renderData() {
+      const has = COMPANIES.length > 0;
+      document.querySelectorAll('[data-when="empty"]').forEach(el => el.classList.toggle('hidden', has));
+      document.querySelectorAll('[data-when="loaded"]').forEach(el => el.classList.toggle('hidden', !has));
+      document.querySelectorAll('[data-count]').forEach(el => el.textContent = `${COMPANIES.length.toLocaleString('en-IN')} ${COMPANIES.length === 1 ? 'company' : 'companies'} loaded`);
+      if (currentView === 'home') renderHomeList();
+      if (currentView === 'explore' && has) renderExplore();
+      if (currentView === 'profile') renderProfile();
+      if (currentView === 'compare' && has) renderCompare();
+    }
+
+    function renderHomeList() {
+      document.getElementById('homeFeaturedGrid').innerHTML = COMPANIES.slice(0, 3).map(c => `
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-card">
+          ${c.status ? statusBadge(c.status) : ''}
+          <h3 class="mt-3 font-display font-bold text-base text-navy-900 break-words">${esc(c.name)}</h3>
+          <p class="mt-1.5 font-mono text-xs text-slate-500 break-all">${esc(c.cin)}</p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex justify-between gap-2">
+            <button type="button" data-open-profile="${c.id}" class="text-xs font-semibold text-royal-600">View Profile →</button>
+            <button type="button" data-toggle-compare="${c.id}" class="text-xs font-medium text-slate-600">${compareIds.includes(c.id) ? '✓ Added to Compare' : '+ Add to Compare'}</button>
+          </div>
+        </div>`).join('');
+    }
+
+    const homeSearchInput = document.getElementById('homeSearchInput');
+    const homeSuggestions = document.getElementById('homeSuggestions');
+    const homeSuggestionsList = document.getElementById('homeSuggestionsList');
+    const exploreSearchInput = document.getElementById('exploreSearchInput');
+    const exploreSort = document.getElementById('exploreSort');
+    const yearFrom = document.getElementById('yearFrom'), yearTo = document.getElementById('yearTo');
+
+    let typingTimer;
+    homeSearchInput.addEventListener('input', () => {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        const q = homeSearchInput.value.trim();
+        if (!q) return homeSuggestions.classList.add('hidden');
+        const matches = [];
+        for (const c of COMPANIES) { if (matchQuery(c, q).matched) matches.push(c); if (matches.length === 5) break; }
+        homeSuggestionsList.innerHTML = matches.map(c => `
+          <button type="button" data-open-profile="${c.id}" class="w-full px-4 py-3 text-left hover:bg-surface">
+            <span class="block text-sm font-semibold text-navy-900 truncate">${esc(c.name)}</span>
+            <span class="block text-[11px] font-mono text-slate-500 truncate">${esc(c.cin)}</span>
+          </button>`).join('') || `<p class="px-4 py-3 text-xs text-slate-500">${COMPANIES.length ? 'No matching companies.' : EMPTY_MESSAGE}</p>`;
+        homeSuggestions.classList.remove('hidden');
+      }, 150);
+    });
+
+    function searchDirectory(query) {
+      clearTimeout(typingTimer);
+      if (COMPANIES.length) resetAllFilters();
+      exploreSearchInput.value = query;
+      navigate('explore');
+    }
+    const setRequired = on => {
+      document.getElementById('searchRequired').classList.toggle('hidden', !on);
+      homeSearchInput.setAttribute('aria-invalid', String(on));
+    };
+    document.getElementById('homeSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!homeSearchInput.value.trim()) {
+        clearTimeout(typingTimer);
+        homeSuggestions.classList.add('hidden');
+        setRequired(true);
+        return homeSearchInput.focus();
+      }
+      searchDirectory(homeSearchInput.value);
+    });
+    homeSearchInput.addEventListener('input', () => setRequired(false));
+    document.getElementById('homeAdvFiltersBtn').addEventListener('click', () => searchDirectory(homeSearchInput.value));
+    document.getElementById('homeSearchForm').parentElement.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { homeSuggestions.classList.add('hidden'); homeSearchInput.focus(); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const items = [...homeSuggestionsList.querySelectorAll('button')];
+      if (!items.length) return;
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+      if (i < 0 || i >= items.length) homeSearchInput.focus(); else items[i].focus();
+    });
+
+    const selectedStatus = () => document.querySelector('input[name="statusFilter"]:checked')?.value || '';
+    const selectedStates = () => [...document.querySelectorAll('.state-cb:checked')].map(x => x.value);
+    const year = input => input.value.length === 4 ? Number(input.value) : null;
+
+    function getFilteredCompanies() {
+      const q = exploreSearchInput.value.trim(), status = selectedStatus(), states = selectedStates();
+      const from = year(yearFrom), to = year(yearTo);
+      const items = [];
+      for (const c of COMPANIES) {
+        if (status && c.status !== status) continue;
+        if (states.length && !states.includes(c.state)) continue;
+        const yr = c.incDate ? Number(c.incDate.slice(0, 4)) : null;
+        if ((from && (!yr || yr < from)) || (to && (!yr || yr > to))) continue;
+        const m = matchQuery(c, q);
+        if (m.matched) items.push({ c, m });
+      }
+      const dir = exploreSort.value;
+      items.sort((a, b) => dir === 'date-desc' ? b.c.incDate.localeCompare(a.c.incDate)
+        : dir === 'date-asc' ? (a.c.incDate || '9999').localeCompare(b.c.incDate || '9999')
+        : a.c.name.localeCompare(b.c.name));
+      return items;
+    }
+
+    function renderExplore() {
+      document.getElementById('clearExploreSearch').classList.toggle('hidden', !exploreSearchInput.value.trim());
+      const items = getFilteredCompanies();
+      lastFiltered = items.map(x => x.c);
+      const shown = Math.min(visibleCount, items.length);
+      document.getElementById('exploreResultCount').textContent = `Showing ${shown} of ${items.length} matching (${COMPANIES.length} loaded)`;
+      document.getElementById('showMoreBtn').classList.toggle('hidden', shown >= items.length);
+
+      const chips = [];
+      if (selectedStatus()) chips.push(['status', selectedStatus(), selectedStatus()]);
+      selectedStates().forEach(s => chips.push(['state', s, s]));
+      if (year(yearFrom)) chips.push(['from', '', `From ${year(yearFrom)}`]);
+      if (year(yearTo)) chips.push(['to', '', `To ${year(yearTo)}`]);
+      document.getElementById('activeFilterChips').innerHTML = chips.map(([type, value, label]) =>
+        `<button type="button" data-chip="${type}" data-value="${esc(value)}" class="text-xs font-medium px-2.5 py-1 rounded-full bg-royal-50 text-royal-700 border border-royal-100">${esc(label)} ×</button>`).join('');
+
+      document.getElementById('exploreEmptyState').classList.toggle('hidden', items.length > 0);
+      document.getElementById('cinNote').textContent = cinColumn
+        ? `CIN search is reading the "${cinColumn}" column of your file.`
+        : 'No CIN column was found in your file, so CIN search cannot work.';
+      document.getElementById('exploreCardsList').innerHTML = items.slice(0, shown).map(({ c, m }) => `
+        <article class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-card flex flex-col sm:flex-row justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap gap-2 mb-1.5">
+              ${c.status ? statusBadge(c.status) : ''}
+              ${m.type === 'fuzzy' ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-royal-50 text-royal-700">Similar Name</span>' : ''}
+              ${m.type === 'former' ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">Previous Name Match</span>' : ''}
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 break-words">${esc(c.name)}</h3>
+            ${c.previousNames.length ? `<p class="mt-1 text-xs text-slate-500">Previously: ${esc(c.previousNames.join('; '))}</p>` : ''}
+            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+              ${c.cin ? `<button type="button" data-copy="${esc(c.cin)}" class="font-mono bg-surface border border-slate-200 px-2.5 py-1 rounded-md break-all">${esc(c.cin)} ⧉</button>` : ''}
+              <span><strong>State:</strong> ${show(c.state)}</span>
+              <span><strong>Incorporated:</strong> ${show(c.incDisplay)}</span>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+            <button type="button" data-open-profile="${c.id}" class="px-4 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold">View Profile</button>
+            <button type="button" data-toggle-compare="${c.id}" class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium">${compareIds.includes(c.id) ? '✓ Added to Compare' : '+ Compare'}</button>
+          </div>
+        </article>`).join('');
+    }
+
+    const refilter = () => { visibleCount = PAGE_SIZE; renderExplore(); };
+    exploreSearchInput.addEventListener('input', () => { clearTimeout(typingTimer); typingTimer = setTimeout(refilter, 150); });
+    document.getElementById('clearExploreSearch').addEventListener('click', () => { exploreSearchInput.value = ''; refilter(); });
+    [exploreSort, document.getElementById('filterPanel')].forEach(el => el.addEventListener('change', refilter));
+    [yearFrom, yearTo].forEach(el => el.addEventListener('input', refilter));
+    document.getElementById('showMoreBtn').addEventListener('click', () => { visibleCount += PAGE_SIZE; renderExplore(); });
+
+    function resetAllFilters() {
+      exploreSearchInput.value = ''; yearFrom.value = ''; yearTo.value = '';
+      const all = document.querySelector('input[name="statusFilter"][value=""]');
+      if (all) all.checked = true;
+      document.querySelectorAll('.state-cb').forEach(x => x.checked = false);
+      refilter();
+    }
+    document.getElementById('clearAllFiltersBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('activeFilterChips').addEventListener('click', e => {
+      const chip = e.target.closest('[data-chip]');
+      if (!chip) return;
+      const { chip: type, value } = chip.dataset;
+      if (type === 'status') document.querySelector('input[name="statusFilter"][value=""]').checked = true;
+      if (type === 'state') [...document.querySelectorAll('.state-cb')].find(x => x.value === value).checked = false;
+      if (type === 'from') yearFrom.value = '';
+      if (type === 'to') yearTo.value = '';
+      refilter();
+    });
+    document.getElementById('toggleFiltersBtn').addEventListener('click', e => {
+      const hidden = document.getElementById('filterPanel').classList.toggle('hidden');
+      e.currentTarget.textContent = hidden ? 'Show filters' : 'Hide filters';
+      e.currentTarget.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = lastFiltered.map(c => [c.name, c.cin, c.status, c.state, c.incDisplay, c.previousNames.join('; ')].map(cell).join(','));
+      download('filesure-results.csv', [LABELS.slice(0, 6).map(cell).join(','), ...rows].join('\r\n'));
+    });
+    document.getElementById('templateBtn').addEventListener('click', () => download('filesure-template.csv', LABELS.join(',') + '\r\n'));
+
+    function renderProfile() {
+      const c = byId(selectedProfileId);
+      if (!c) return;
+      const btn = document.getElementById('profileCompareBtn');
+      btn.dataset.toggleCompare = c.id;
+      btn.textContent = compareIds.includes(c.id) ? '✓ Added to Compare' : '+ Add to Compare';
+      document.getElementById('profileHeaderCard').innerHTML = `
+        ${c.status ? statusBadge(c.status) : ''}
+        <h1 class="mt-3 font-display font-bold text-2xl sm:text-3xl text-navy-900 break-words">${esc(c.name)}</h1>
+        ${c.cin ? `<button type="button" data-copy="${esc(c.cin)}" class="mt-4 font-mono text-sm font-semibold bg-surface border border-slate-200 px-3 py-1.5 rounded-lg break-all">${esc(c.cin)} ⧉</button>` : ''}`;
+      document.querySelectorAll('.profile-tab').forEach(t => t.dataset.active = String(t.dataset.ptab === activeProfileTab));
+
+      const grid = pairs => `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${pairs.map(([k, v]) =>
+        `<div class="p-5 rounded-xl bg-surface border border-slate-200 min-w-0"><p class="text-xs font-medium text-slate-500">${esc(k)}</p><p class="mt-1 font-semibold text-navy-900 break-words">${show(v)}</p></div>`).join('')}</div>`;
+      const none = '<p class="py-10 text-center text-sm text-slate-500">This information is not in the uploaded file.</p>';
+      const table = (heads, rows) => rows.length ? `<div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead><tr>${heads.map(h => `<th class="py-3 pr-4 text-xs uppercase text-slate-500">${h}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-100">${rows.map(r => `<tr>${heads.map((_, i) => `<td class="py-3 pr-4">${show(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : none;
+
+      const tabs = {
+        overview: () => grid([['State', c.state], ['Incorporation Date', c.incDisplay], ['Class', c.class], ['Category', c.category],
+          ['Authorized Capital', c.authCapital], ['Paid-up Capital', c.paidUpCapital], ...c.extra]),
+        registration: () => grid([['Registrar of Companies', c.roc], ['Registration Number', c.regNumber], ['Registered Office Address', c.address], ['Email', c.email], ['Website', c.website]]),
+        previous: () => table(['Previous Name'], c.previousNames.map(n => [n])),
+        directors: () => table(['Director Name', 'DIN', 'Designation', 'Appointment Date'], c.directors),
+        financials: () => c.fy || c.revenue || c.netProfit || c.netWorth
+          ? grid([['Financial Year', c.fy], ['Revenue', c.revenue], ['Net Profit', c.netProfit], ['Net Worth', c.netWorth]]) : none,
+        filings: () => table(['Form', 'Description', 'Filing Date', 'Status'], c.filings)
+      };
+      document.getElementById('profileTabContent').innerHTML = tabs[activeProfileTab]();
+    }
+    document.querySelectorAll('.profile-tab').forEach(t => t.addEventListener('click', () => { activeProfileTab = t.dataset.ptab; renderProfile(); }));
+
+    const compareSelectA = document.getElementById('compareSelectA'), compareSelectB = document.getElementById('compareSelectB');
+    const diffOnlyToggle = document.getElementById('diffOnlyToggle');
+    let sorted = [];
+    function populateCompareSelects() { sorted = [...COMPANIES].sort((a, b) => a.name.localeCompare(b.name)); }
+
+    function renderCompare() {
+      // Long lists are capped; any company can still be added with its Compare button
+      [compareSelectA, compareSelectB].forEach((select, i) => {
+        const other = compareIds[1 - i], mine = byId(compareIds[i]);
+        const options = sorted.slice(0, 1000);
+        if (mine && !options.includes(mine)) options.unshift(mine);
+        select.innerHTML = '<option value="">Select a company</option>' + options.map(c =>
+          `<option value="${c.id}" ${c.id === other ? 'disabled' : ''}>${esc(c.name)}</option>`).join('');
+        select.value = mine ? mine.id : '';
+      });
+      const [a, b] = [0, 1].map(i => byId(compareIds[i]));
+      const body = document.getElementById('compareTableBody');
+      if (!a || !b) return body.innerHTML = '<tr><td colspan="3" class="py-12 text-center text-slate-500">Select two companies to compare.</td></tr>';
+      const fields = [['Company Name','name'], ['CIN','cin'], ['Status','status'], ['State','state'], ['Incorporation Date','incDisplay'],
+        ['Category','category'], ['Class','class'], ['RoC','roc'], ['Authorized Capital','authCapital'], ['Paid-up Capital','paidUpCapital']];
+      body.innerHTML = fields.filter(([, f]) => !diffOnlyToggle.checked || a[f] !== b[f]).map(([label, f]) => `
+        <tr class="${a[f] !== b[f] ? 'bg-royal-50' : ''}"><td class="py-4 px-6 font-medium text-slate-500">${label}</td>
+        <td class="py-4 px-6 text-navy-900 break-words">${show(a[f])}</td><td class="py-4 px-6 text-navy-900 break-words">${show(b[f])}</td></tr>`).join('');
+    }
+    const onSelect = () => { compareIds = [compareSelectA.value, compareSelectB.value].filter(Boolean); updateCompareBadge(); renderCompare(); };
+    compareSelectA.addEventListener('change', onSelect);
+    compareSelectB.addEventListener('change', onSelect);
+    diffOnlyToggle.addEventListener('change', renderCompare);
+
+    document.addEventListener('click', e => {
+      const t = s => e.target.closest(s);
+      if (t('[data-upload]')) fileInput.click();
+      if (t('[data-nav]')) navigate(t('[data-nav]').dataset.nav);
+      if (t('[data-copy]')) copyToClipboard(t('[data-copy]').dataset.copy);
+      if (t('[data-open-profile]')) navigate('profile', { profileId: t('[data-open-profile]').dataset.openProfile });
+      if (t('[data-toggle-compare]')) toggleCompare(t('[data-toggle-compare]').dataset.toggleCompare);
+      if (!document.getElementById('homeSearchForm').contains(e.target)) homeSuggestions.classList.add('hidden');
+    });
+
+    // Sign In Modal & Mobile Menu
+    const signInModal = document.getElementById('signInModal');
+    let lastFocus;
+    const openSignIn = () => {
+      lastFocus = document.activeElement;
+      document.getElementById('mobileMenu').classList.add('hidden');
+      signInModal.classList.remove('hidden'); signInModal.classList.add('flex');
+      document.getElementById('signInEmail').focus();
+    };
+    const closeSignIn = () => {
+      signInModal.classList.add('hidden'); signInModal.classList.remove('flex');
+      document.getElementById('signInForm').reset();
+      lastFocus?.focus();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (signInModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') return closeSignIn();
+      if (e.key !== 'Tab') return;
+      const f = [...signInModal.querySelectorAll('button, input')];
+      const edge = e.shiftKey ? f[0] : f[f.length - 1];
+      if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+    });
+    document.getElementById('openSignInBtn').addEventListener('click', openSignIn);
+    document.getElementById('mobileSignInBtn').addEventListener('click', openSignIn);
+    document.getElementById('closeSignInBtn').addEventListener('click', closeSignIn);
+    document.getElementById('signInBackdrop').addEventListener('click', closeSignIn);
+    document.getElementById('signInForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeSignIn();
+      showToast('Demo only: sign-in is not connected yet');
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Boot
+    showRoute();
+  </script>
+</body>
+</html>
