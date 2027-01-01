@@ -2,6 +2,10 @@
 
 A company search and comparison tool that runs entirely in the browser. Upload a CSV of company records, then search, filter and compare them.
 
+## Live demo
+
+[Open FileSure Company Search](https://srushtikadam12.github.io/company-search/)
+
 ## Features
 
 - CSV upload, with an empty state until a file is loaded
