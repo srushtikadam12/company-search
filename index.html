@@ -789,6 +789,7 @@
         catch { text = new TextDecoder('windows-1252').decode(buffer); }
         const { records, skipped, noCin } = buildRecords(parseCSV(text));
         setData(records);
+        navigate('explore');
         showToast(`Loaded ${records.length} companies${skipped ? `, skipped ${skipped} rows without a name` : ''}${noCin ? '. No CIN column found, so CIN search is unavailable' : ''}`);
       } catch (e) {
         error.textContent = `${e.message} Nothing was changed.`;
